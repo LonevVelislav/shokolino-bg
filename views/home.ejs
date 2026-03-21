@@ -1,0 +1,53 @@
+<section class="hero">
+  <div class="hero-container">
+    <% if (typeof isAdmin !== 'undefined' && isAdmin) { %>
+
+    <%- include('partials/hero-frame-input') %>
+
+    <%- include('partials/hero-frame-input') %>
+
+    <%}else{%>
+
+    <%- include('partials/hero-card', {
+          image: "images/logo/home-cake.png",  
+          link:"cakes/698b5b790f76c110e5be00fe"
+      }) %>
+
+    <%}%>
+  </div>
+
+  
+</section>
+
+<section class="section" id="menu">
+  <div class="container">
+    <div class="section-title">
+      <h2>Нашите пресни изделия</h2>
+      <p>Приготвени ежедневно със свежи продукти от високо качество</p>
+    </div>
+
+    <div class="products-grid">
+      <% cakes.forEach(cake => { %>
+    <% if (cake.prices && cake.prices.length > 0) { %>
+    <%- include('partials/card', { 
+            id: cake._id,
+            image: cake.images.main, 
+            name: cake.name,
+            amountEUR: cake.prices[0].price ,
+            amountBGN: cake.prices[0].price * 1.95583,
+            count: cake.prices[0].count 
+          }) %>
+    <% } else { %>
+    <%- include('partials/card', { 
+            id: cake._id,
+            image: cake.images.main, 
+            name: cake.name,
+            amountBGN: 0,
+            amountEUR: 0,
+            count: 0 
+          }) %>
+    <% } %>
+    <% }) %>
+  </div>
+  </div>
+</section>

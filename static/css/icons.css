@@ -1,0 +1,43 @@
+.hero-icon-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  width: 100%;
+  background-color: var(--light);
+}
+.hero-icon-container a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--accent);
+  transition: var(--transition);
+}
+.hero-icon-container a span {
+  font-size: 1rem;
+}
+
+.hero-icon-container a i {
+  font-size: 2rem;
+}
+
+.hero-icon-container a:hover,
+.hero-icon-container a:active {
+  color: var(--primary);
+}
+
+@media (max-width: 1200px) {
+  .mask-icon {
+    width: 37px;
+    height: 37px;
+  }
+}
+@media (max-width: 768px) {
+  .hero-icon-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

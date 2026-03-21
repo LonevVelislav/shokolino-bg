@@ -1,0 +1,6 @@
+input:focus,
+input:focus:active textarea:focus,
+textarea:active select:focus,
+select:focus:active {
+  box-shadow: 0 0 0 2px rgba(33, 140, 107, 0.2);
+}

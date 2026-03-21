@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="<%= base %>/css/main.css" />
+  <link rel="stylesheet" href="<%= base %>/css/404.css" />
+
+  <!-- Global JS -->
+
+  <% if (typeof isAdmin !== 'undefined' && isAdmin) { %>
+  <link rel="stylesheet" href="<%= base %>/css/admin.css" />
+  <link rel="stylesheet" href="<%= base %>/css/edit.css">
+  <link rel="stylesheet" href="<%= base %>/css/create.css">
+  <script defer src="<%= base %>/js/apiCalls/cakeApiCalls.js"></script>
+  <% } %>
+
+  <script defer src="<%= base %>/js/global-utils.js"></script>
+  <script src="<%= base %> /js/main.js">
+  </script>
+  <script defer src="<%=base%>/js/header.js"></script>
+  <script defer src="<%= base %>/js/guestCart.js">
+  </script>
+
+  <% if (page === "cakes") { %>
+  <link rel="stylesheet" href="<%= base %>/css/cakes.css" />
+  <script defer src="<%= base %>/js/apiCalls/cakesApiCalls.js"></script>
+  <script defer src="<%= base %>/js/cakes.js"></script>
+
+  <% } else if(page=="seasonal") { %>
+  <link rel="stylesheet" href="<%= base %>/css/cakes.css" />
+  <% } else if (page === "home") { %>
+  <link rel="stylesheet" href="<%= base %>/css/hero.css" />
+
+  <% } else if (page === "login") { %>
+  <script defer src="<%= base %>/js/apiCalls/adminApiCalls.js"></script>
+  <link rel="stylesheet" href="<%= base %>/css/login.css" />
+
+  <% } else if (page === "create") { %>
+
+  <script defer src="<%= base %>/js/cake-form-shared.js"></script>
+  <script defer src="<%= base %>/js/cake-form-create.js"></script>
+  <link rel="stylesheet" href="<%= base %>/css/create.css">
+
+  <% } else if (page === "edit") { %>
+
+  <script defer src="<%= base %>/js/cake-form-shared.js"></script>
+  <script defer src="<%= base %>/js/cake-form-edit.js"></script>
+  <link rel="stylesheet" href="<%= base %>/css/create.css">
+
+  <% } else if (page === "cake") { %>
+  <script defer src="<%= base %>/js/cake.js"></script>
+  <link rel="stylesheet" href="<%= base %>/css/cake.css">
+
+  <% } else if (page === "cart") { %>
+  <link rel="stylesheet" href="<%= base %>/css/cart.css">
+
+  <% } else if (page === "data") { %>
+  <link rel="stylesheet" href="<%= base %>/css/create.css">
+  <link rel="stylesheet" href="<%= base %>/css/data.css">
+  <script defer src="<%= base %>/js/apiCalls/dataApiCalls.js"></script>
+  <script defer src="<%= base %>/js/data.js"></script>
+  <% } else if (page === "contacts") {%>
+  <link rel="stylesheet" href="<%= base %>/css/contacts.css" />
+  <%} else if (page === "projects") {%>
+  <link rel="stylesheet" href="<%= base %>/css/projects.css">
+
+  <%}%>
+
+ 
+
+  <title>Сладкарница Шоколино</title>
+</head>
+
+<body>
+
+
+  <%- include('../partials/header') %>
+  <%- include('../partials/aside') %>
+
+  <main data-page="<%= page %>" class="main-content">
+    <div class="container">
+
+      <%- body %>
+    </div>
+  </main>
+
+  <%- include('../partials/footer') %>
+
+  <div class="spinner hidden">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <div class="error-notification">
+    <div class="error-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+      </svg>
+    </div>
+    <div class="error-content">
+      <h3 class="error-title">Error Occurred</h3>
+      <p class="error-message"></p>
+    </div>
+    <button class="error-close" aria-label="Dismiss error">&times;</button>
+  </div>
+
+  <div class="cake-confirm-window">
+    <button class="cake-confirm-window-close btn">close</button>
+    <span></span>
+    <input type="text" placeholder="име на елемента" />
+    <button class="cake-confirm-window-delete btn unclick-confirm">delete</button>
+  </div>
+
+  <% if (typeof isAdmin !== 'undefined' && isAdmin) { %>
+  <script id="globalPageData" type="application/json">
+    <%- JSON.stringify({ base ,isAdmin, page }) %>
+  </script>
+  <% } else{%>
+  <script id="globalPageData" type="application/json">
+    <%- JSON.stringify({ base, page}) %>
+  </script>
+  <%}%>
+
+  </body>
+
+
+  
+</html>

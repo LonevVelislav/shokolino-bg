@@ -1,0 +1,30 @@
+ <div class="hero-frame">
+   <% if (typeof isAdmin !== 'undefined' && isAdmin) { %>
+   <button class="home-gear"><i class="fa-solid fa-gear"></i></button>
+   <%}%>
+   <div class="hero-visual">
+     <a href="<%= base + link %>" class="cake-main">
+
+   <img src="<%= base + image %>" alt="<%=image%>">
+   </a>
+ </div>
+
+ <div class="content-wrapper">
+   <h1 class="hero-title">
+     <span>Сладкарница</span> <span>Шоколино</span>
+
+   </h1>
+   <div class="hero-description">
+     <p></p>
+   </div>
+
+   <div class="hero-actions">
+     <a class="btn home-btn" href="<%= base %>/cakes">Каталог</a>
+     <a class="btn home-btn home-btn-scroll" href="#menu">Препоръчани</a>
+   </div>
+
+   <p class="hero-description">
+
+   </p>
+ </div>
+ </div>

@@ -1,0 +1,134 @@
+<form id="cakeForm" enctype="multipart/form-data">
+  <div class="content-wrapper">
+    <a class="back-btn" href="<%=base%>/cakes" class="back-btn">&#9664; Каталог</a>
+    <div class="form-container">
+      <h2>Add New Cake</h2>
+
+      <!-- Cake Name -->
+      <div class="form-group">
+        <label for="cakeName">Cake Name</label>
+        <input type="text" id="name" name="name" placeholder="e.g., Chocolate Fudge Supreme" required />
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="cakeDescription">Description</label>
+        <textarea id="cakeDescription" name="description" placeholder="Describe your cake in detail..."></textarea>
+      </div>
+
+      <!-- Categories -->
+      <div class="form-group">
+        <label>Categories</label>
+        <div class="category-grid">
+          <% categories.forEach(category => { %>
+          <div class="category-item">
+            <input name="categories[]" type="checkbox"
+                id="category<%= category.name.charAt(0).toUpperCase() + category.name.slice(1) %>"
+                value="<%= category.name %>" />
+            <label for="category<%= category.name.charAt(0).toUpperCase() + category.name.slice(1) %>">
+              <%= category.name.charAt(0).toUpperCase() + category.name.slice(1) %>
+            </label>
+          </div>
+          <% }); %>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div class="form-group">
+        <label>Tags</label>
+        <div class="tags-list" id="tagsList"></div>
+        <div style="display: flex; margin-top: 10px; gap:10px;">
+          <input type="text" id="newTag" placeholder="Add an ingredient..." />
+          <button type="button" id="addTag" class="btn" style="width: auto; padding: 10px 15px; margin-left: 10px">
+            <i class="fas fa-plus"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ingredients -->
+      <div class="form-group">
+        <label>Ingredients</label>
+        <div class="ingredients-list" id="ingredientsList"></div>
+        <div style="display: flex; margin-top: 10px; gap:10px;">
+          <input type="text" id="newIngredient" placeholder="Add an ingredient..." />
+          <button type="button" id="addIngredient" class="btn"
+              style="width: auto; padding: 10px 15px; margin-left: 10px">
+            <i class="fas fa-plus"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Allergens -->
+      <div class="form-group">
+        <label>Allergens (Select if applicable)</label>
+        <div class="checkbox-group">
+          <% const allergens = ['gluten', 'dairy', 'nuts', 'eggs', 'soy']; %>
+          <% allergens.forEach(allergen => { %>
+          <div class="checkbox-item">
+            <input name="allergens[]" type="checkbox"
+                id="allergen<%= allergen.charAt(0).toUpperCase() + allergen.slice(1) %>" value="<%= allergen %>" />
+            <label for="allergen<%= allergen.charAt(0).toUpperCase() + allergen.slice(1) %>">
+              <%= allergen.charAt(0).toUpperCase() + allergen.slice(1) %>
+            </label>
+          </div>
+          <% }); %>
+        </div>
+      </div>
+
+      <!-- Main Image -->
+      <div class="form-group">
+        <label for="mainImage">Main Image</label>
+        <div class="file-upload" id="mainImageUpload">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <p>Click to upload main cake image</p>
+          <button type="button" class="btn btn-secondary">Select File</button>
+          <input type="file" id="mainImage" name="mainImage" accept="image/*" required />
+        </div>
+        <div class="file-preview" id="mainImagePreview"></div>
+      </div>
+
+      <!-- Gallery Images -->
+      <div class="form-group">
+        <label for="galleryImages">Gallery Images</label>
+        <div class="file-upload" id="galleryUpload">
+          <i class="fas fa-images"></i>
+          <p>Click to add gallery images</p>
+          <button type="button" class="btn btn-secondary" id="galleryImages-btn">Select Files</button>
+          <input type="file" id="galleryImages" name="galleryImages" multiple accept="image/*" />
+        </div>
+        <div class="file-preview" id="galleryPreview"></div>
+      </div>
+
+      <!-- Price Configuration -->
+      <input type="hidden" id="pricesJson" name="pricesJson" value="[]">
+      <div class="piece-controls">
+        <h3>Price Configuration</h3>
+        <div class="form-group">
+          <label>Prices</label>
+          <div class="prices-list" id="pricesList"></div>
+          <div class="prices-add">
+            <input type="number" id="newCount" placeholder="piece count..." />
+            <input type="number" id="newPrice" placeholder="EUR" />
+            <button type="button" id="addPiecePrice" class="btn"
+                style="width: auto; padding: 10px 15px; margin-left: 10px">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" id="submitBtn" class="btn">
+        <i class="fas fa-save"></i> Add Cake
+      </button>
+    </div>
+  </div>
+</form>
+
+<div class="navigation">
+  <a class="back-btn" href="<%= base %>/cakes" class="back-btn">&#10060; Cancel</a>
+</div>
+
+<script id="pageData" type="application/json" style="display: none;">
+  <%- JSON.stringify({ page: "create", categories, }) %>
+</script>

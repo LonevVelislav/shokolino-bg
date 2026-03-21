@@ -1,0 +1,49 @@
+<div class="search-container">
+  <form id="searchForm" action="<%= base %>/cakes" method="GET">
+
+    <div class="input-wrapper">
+
+      <input type="text" id="searchInput" name="search" value="" placeholder="Търсете торти по име, вкус или съставка…"
+          aria-label="Search cakes" />
+
+      <button type="submit" id="searchButton" aria-label="Search">
+        <i class="fa fa-search"></i>
+
+      </button>
+    </div>
+
+  </form>
+
+</div>
+<!-- CAKE GALLERY -->
+<main class="cake-gallery" id="cakeGallery">
+
+  <% cakes.forEach(cake => { %>
+  <% if (cake.prices && cake.prices.length > 0) { %>
+  <%- include('partials/card', { 
+          id: cake._id,
+          image: cake.images.main, 
+          name: cake.name,
+          amountEUR: cake.prices[0].price,
+          amountBGN: cake.prices[0].price * 1.95583,
+          count: cake.prices[0].count 
+        }) %>
+  <% } else { %>
+  <%- include('partials/card', { 
+      id: cake._id,
+      image: cake.images.main, 
+      name: cake.name,
+      amountEUR: 0,
+      amountBGN: 0,
+      count: 0 
+    }) %>
+  <% } %>
+  <% }) %>
+
+</main>
+
+<div class="cakes-galley-pagination"></div>
+
+<script id="pageData" type="application/json">
+  <%- JSON.stringify({ totalPages}) %>
+</script>

@@ -1,0 +1,84 @@
+/* Main grid layout */
+
+.contacts {
+  padding: 2rem;
+  box-sizing: border-box;
+  border-bottom: 2px dotted var(--primary);
+}
+
+/* Contact info column */
+.contacts-info {
+  display: grid;
+  grid-template-columns: 1fr 2fr; /* info column smaller, map bigger */
+  gap: 2rem;
+}
+
+.contacts-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contacts-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 16px;
+}
+
+.contacts-list li i {
+  font-size: 20px;
+  color: var(--primary-dark);
+}
+
+.contacts-list li a {
+  color: var(--text);
+  text-decoration: none;
+  transform: var(--transition);
+}
+
+.contacts-list li a:hover,
+.contacts-list li a:active {
+  color: var(--primary); /* Facebook blue on hover */
+}
+
+/* Map column */
+.contacts-map {
+  display: flex;
+  flex-direction: column;
+  height: 30rem;
+  border-radius: 8px;
+  grid-column: 2;
+}
+.contacts-map div {
+  width: 100%;
+  background-color: var(--light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--card-shadow);
+}
+.contacts-map img {
+  width: 7rem;
+}
+
+.contacts-map iframe {
+  width: 100%;
+  height: 100%;
+  flex: 1; /* make iframe fill the column height */
+  border: 0;
+}
+
+/* Responsive layout for mobile */
+@media (max-width: 768px) {
+  .contacts-info {
+    grid-template-columns: 1fr; /* stack columns */
+  }
+
+  .contacts-map {
+    height: 400px; /* fixed height on mobile */
+    margin-top: 2rem;
+    grid-column: 1;
+  }
+}

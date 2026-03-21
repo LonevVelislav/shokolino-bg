@@ -1,0 +1,153 @@
+/* Header Styles */
+header {
+  width: 100%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  background-color: var(--light-transparant);
+  z-index: 1000;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: baseline;
+}
+
+.logo-mobile {
+  display: none;
+}
+
+.logo img,
+.logo-mobile img {
+  width: 150px;
+}
+#navMenu {
+  flex: 5;
+  display: flex;
+  flex-direction: column;
+}
+#cl {
+  gap: 10px;
+}
+
+.quick-search {
+  position: relative;
+  justify-content: space-between;
+  background-color: var(--gray);
+  box-shadow: var(--card-shadow);
+}
+
+nav ul {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+  font-size: 0.8rem;
+  padding: 10px;
+}
+nav ul li {
+  cursor: pointer;
+  border-radius: 1px;
+  transition: var(--transition);
+}
+
+nav ul li:active,
+nav ul li:hover {
+  background-color: var(--primary-light);
+}
+
+nav ul li a {
+  width: 100%;
+  padding: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 600;
+  transition: var(--transition);
+  position: relative;
+}
+nav ul li i {
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--dark);
+  cursor: pointer;
+  padding: 5px;
+}
+
+@media (max-width: 1000px) {
+  #navMenu {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    height: 100vh;
+    width: 70%;
+    max-width: 300px;
+    background-color: rgba(255, 249, 240, 0.92);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transition: left 0.3s ease;
+    padding-top: 80px;
+  }
+
+  #navMenu.show {
+    left: 0;
+  }
+
+  #navMenu ul {
+    flex-direction: column;
+  }
+
+  #navMenu li {
+    margin: 15px 0;
+    align-self: flex-start;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+    z-index: 1001;
+    position: relative;
+    margin-right: auto;
+  }
+  .quick-search {
+    order: 1;
+  }
+  #cl {
+    order: 2;
+  }
+
+  nav ul li {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+/* Overlay for mobile menu */
+#navMenu::before {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1005;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#navMenu.show::before {
+  opacity: 1;
+  pointer-events: auto;
+}

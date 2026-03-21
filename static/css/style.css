@@ -1,0 +1,252 @@
+@import url("https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Comfortaa", sans-serif;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --primary: #ee9628;
+  --secondary: #fefae0;
+  --accent: #462a1b;
+  --dark: #333;
+  --light: #fff9f0;
+  --light-transparant: rgba(255, 249, 240, 0.9);
+  --text: #4a4a4a;
+  --primary-light: #f8d5a9;
+  --primary-dark: #d68724;
+  --gray: #f5f5f5;
+  --border: #f8d5a9;
+  --success: #4caf50;
+  --danger: #f44336;
+  --edit: #087f5b;
+  --activate: #ffc300;
+  --delete: #e8590c;
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --sidebar-width: 380px;
+  --transition: all 0.3s ease-in-out;
+}
+
+body {
+  font-size: 62.5%;
+  color: var(--text);
+  line-height: 1.6;
+  background-color: #fafafa;
+  overflow-x: hidden;
+}
+
+i {
+  pointer-events: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+  transition: var(--transition);
+  font-size: 1rem;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary);
+  color: var(--light);
+  padding: 12px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.btn:hover,
+.btn:active {
+  background: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline:hover,
+.btn-outline:active {
+  background: var(--primary);
+  color: var(--light);
+}
+
+/* Featured Products */
+.section {
+  padding: 40px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-title h2 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title h2::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: var(--primary);
+}
+
+.products-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Footer */
+footer {
+  background: var(--dark);
+  color: var(--light);
+  padding: 70px 0 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 50px;
+}
+.footer-col-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 15rem;
+}
+
+.footer-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.footer-col a {
+  text-decoration: none;
+  color: var(--primary);
+}
+.footer-col a i {
+  font-size: 1.8rem;
+
+  transform: var(--transition);
+}
+.footer-col a:hover,
+.footer-col a:active {
+  color: var(--light);
+}
+
+.footer-logo {
+  max-width: 15rem;
+}
+.projects-col {
+  background-color: var(--gray);
+}
+
+.projects-arrow {
+  color: #1864ab !important;
+  font-weight: 700;
+  font-size: 1.4rem;
+  transition: var(--transition);
+}
+
+.projects-arrow:hover,
+.projects-arrow:active {
+  color: #0c3256 !important;
+}
+
+.back-btn {
+  font-size: 1.2rem;
+  color: var(--accent);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.back-btn:active,
+.back-btn:hover {
+  transform: translateY(-3px);
+  color: var(--primary);
+}
+.nav-btn {
+  background: white;
+  color: var(--primary);
+  border: 2px solid var(--border);
+  padding: 12px 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-btn:hover,
+.nav-btn:active {
+  background: var(--light);
+  transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Responsive Design */
+@media (max-width: 1000px) {
+  .logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .logo img {
+    width: 150px;
+  }
+
+  .logo-mobile {
+    display: none;
+  }
+}

@@ -1,0 +1,98 @@
+.hero {
+  width: 100vw;
+  height: auto;
+  align-items: center;
+  background: var(--primary-light);
+}
+h2 {
+  text-align: center;
+}
+
+.cake-main {
+  display: block;
+  position: relative;
+  max-width: 800px; /* Prevent getting too large */
+  max-height: 600px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.cake-main img {
+  width: 95%;
+  height: 95%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.cake-main:hover img {
+  transform: scale(1.02);
+}
+.content-wrapper {
+  padding: 40px;
+}
+.hero-title {
+  font-weight: 700;
+  line-height: 1.1;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 1.5rem;
+  letter-spacing: -1px;
+}
+
+.hero-title :first-child {
+  color: var(--primary);
+}
+
+.hero-title :last-child {
+  color: var(--accent);
+}
+
+.hero-description {
+  font-size: 1.2rem;
+  color: var(--text-light);
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+  max-width: 400px;
+}
+
+/* Buttons */
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.home-btn {
+  padding: 1rem 2rem;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.home-btn-scroll {
+  background-color: var(--light);
+  color: var(--accent);
+}
+.home-btn-scroll:hover,
+.home-btn-scroll:active {
+  box-shadow: inset 0 0 0 3px var(--accent);
+  background-color: var(--light);
+}
+.hero-frame {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .hero-slide {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+}

@@ -1,0 +1,50 @@
+.spinner {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2000;
+}
+
+.spinner div {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.spinner div:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.spinner div:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+.hidden {
+  display: none;
+  visibility: hidden;
+}
+
+.unclick {
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  0%,
+  60%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  30% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

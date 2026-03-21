@@ -1,0 +1,137 @@
+<header>
+  <% if (typeof isAdmin !== 'undefined' && isAdmin) { %>
+  <div class="admin-panel">
+    <div class="admin-icon">
+      <span>Administrator - Petyr Ivanov</span>
+    </div>
+
+    <!-- FIXED -->
+    <a href="<%= base %>/user/logout" class="exit-link">
+      <span>&#8618;</span>
+      <span>Exit</span>
+    </a>
+  </div>
+  <% } %>
+
+  <div class="container header-container">
+    <button class="mobile-menu-btn" id="mobileMenuBtn">
+      <i class="fas fa-bars">
+
+      </i>
+    </button>
+
+    <a href="<%= base %>/" class="logo mobile">
+      <img src="<%= base %>/images/logo/ШОКОЛИНО logo.png" alt="logo" />
+    </a>
+    <nav id="navMenu">
+      <ul id="cl">
+
+        <a href="<%= base %>/" class="logo main">
+          <img src="<%= base %>/images/logo/ШОКОЛИНО logo.png" alt="logo" />
+        </a>
+
+        <li><a href="<%= base %>/cakes" data-search="all">Каталог
+          </a>
+
+        </li>
+
+        <li>
+          <a href="<%=base%>/contacts">Контакти</a>
+        </li>
+
+        <li>
+          <a href="<%=base%>/projects">Проекти</a>
+        </li>
+        <li>
+          <a href="<%=base%>/projects">За нас</a>
+        </li>
+
+        <% if (typeof isAdmin !== 'undefined' && isAdmin) { %>
+        <li class="admin-links">
+          <!-- FIXED -->
+          <a href="<%= base %>/cakes/create">Добави продукт<span>➕</span></a>
+        </li>
+
+        <li class="admin-links">
+          <!-- FIXED -->
+          <a href="<%= base %>/data">Управление на данни<span>🔧</span></a>
+        </li>
+
+        <li class="admin-links">
+          <!-- FIXED -->
+          <a href="<%= base %>/cakes/seasonal">Сезонни<span>📅</span></a>
+        </li>
+
+        <% } %>
+
+        <div class="aside-nav main">
+
+          <div class="cart-info" id="cartButton">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </div>
+          <div class="call-icon">
+            <a href="tel:+359888018828" target="_blank"><i class="fas fa-phone"></i></a>
+          </div>
+
+        </div>
+
+      </ul>
+      <%if(queryObject !== null && page === "cakes"){%>
+
+      <ul class="quick-search">
+
+        <!-- <li style="background-color: var(--light);"><a href="<%= base %>/cakes" data-category-search="all">Каталог
+          </a>
+        </li> -->
+
+        <% categories.forEach((category )=> { %>
+        <li>
+
+          <button type="button" class="search-tag"
+              data-category-search="<%=category.name%>"><%= category.name.charAt(0).toUpperCase() + category.name.slice(1) %>
+          </button>
+          <button data-tags="<%=category.name%>"
+              class="tags-dropdown-btn"><i class="fa-solid fa-chevron-right"></i></button>
+        </li>
+
+        <% }) %>
+
+        <% Object.keys(tagsObject).forEach(function(key) { %>
+        <div id="<%=key%>" class="mobile quick-search-tags-mobile">
+          <div>
+            <button
+                class="tags-dropdown-btn-close"><span><%= key %></span><i class="fa-solid fa-chevron-left"></i></button>
+          </div>
+
+          <ul data-category="<%=key%>" class="mobile-quick-search-tags">
+            <% tagsObject[key].forEach(tag => { %>
+            <li> <button type="button" class="sub-search-tag" data-tag-search="<%= tag %>">
+                <%= tag %>
+              </button>
+
+            </li>
+            <% }) %>
+          </ul>
+
+        </div>
+        <% }) %>
+
+      </ul>
+      <%}%>
+     
+
+    </nav>
+    <div class="aside-nav mobile">
+
+      <div class="cart-info" id="cartButton">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </div>
+      <div class="call-icon">
+        <a href="tel:+359888018828" target="_blank"><i class="fas fa-phone"></i></a>
+      </div>
+
+    </div>
+
+  </div>
+
+</header>

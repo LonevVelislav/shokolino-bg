@@ -1,0 +1,37 @@
+<div class="preview-card" id="previewCard">
+  <%let params = new URLSearchParams();
+
+if (req.query.category) params.append("category", req.query.category);
+if (req.query.tag) params.append("tag", req.query.tag);
+if (req.query.page) params.append("page", req.query.page);
+let query = params.toString();
+let url = `${base}/cakes/${id}` + (query ? `?${query}` : "");
+%>
+
+  <a href="<%= url%>">
+    <div class="preview-img-container" id="previewImageContainer" data-cake-id="<%= id%>">
+      <img src="<%= base + image %>" alt="<%= image %>" />
+    </div>
+
+    <div class="preview-info">
+      <div class="preview-title"><%= name %></div>
+
+      <div class="preview-price">
+        <span><%= amountEUR.toFixed(2) %> € / <%= amountBGN.toFixed(2) %> лв.</span>
+        <btn class="btn">разгледай</btn>
+      </div>
+
+      <div class="preview-tags">
+        <span class="tag"><%= count %> парчета</span>
+      </div>
+    </div>
+
+    <% if (typeof isAdmin !== 'undefined' && isAdmin) { %>
+    <div class="admin-buttons">
+      <a href="<%= url%>" class="btn edit">Промени</a>
+      <a href="<%= url%>/toggle" class="btn activate"><%= page ==="seasonal"? "Активирай":"Скриване"%></a>
+      <button id="<%= id %>" class="btn delete" data-name="<%=name%>">Изтрий</button>
+    </div>
+    <% } %>
+  </a>
+</div>

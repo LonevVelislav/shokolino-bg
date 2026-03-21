@@ -1,0 +1,185 @@
+<section class="cake-detail">
+  <a class="back-btn" href="<%=base%>/cakes?<%=originalUrl.split('?')[1]%>" class="back-btn">&#9664; Каталог</a>
+  <div class="cake-gallery">
+    <!-- Main Image with Gallery -->
+    <div class="gallery-section">
+      <div class="main-image">
+        <img src="<%= base + cake.images.main %>" alt="<%= cake.images.main %>" id="mainImage" />
+        <div class="rotate-image-arrows">
+          <span class="arrow-left">&lsaquo;</span>
+          <span class="arrow-right">&rsaquo;</span>
+        </div>
+
+      </div>
+
+      <div class="gallery-thumbnails">
+
+        <!-- gallery -->
+
+        <div class="thumbnail active" data-image="<%= base + cake.images.main %>">
+          <img src="<%= base + cake.images.main %>" alt="<%= cake.images.main %>" />
+        </div>
+        <% if (cake.images.gallery.length > 0) { %>
+        <% cake.images.gallery.forEach((image) => { %>
+        <div class="thumbnail" data-image="<%= base + image %>">
+          <img src="<%= base + image %>" alt="<%= image %>" />
+        </div>
+        <% }) %>
+        <% } %>
+      </div>
+
+    </div>
+
+    <!-- Cake Details -->
+    <div class="cake-details">
+
+      <h1 class="cake-title"><%= cake.name %></h1>
+      <p class="cake-description"><%= cake.description %></p>
+
+      <!-- filings -->
+      <% if (filings !== undefined && filings.length > 0) { %>
+      <div class="filing-section">
+
+        <h2>Пълнежи</h2>
+
+        <div class="filing-flex">
+          <% filings.forEach((filing,index) => { %>
+          <button id="<%=index%>" class="filing-image-preview" data-name="<%=filing.name%>">
+            <img src="<%= base + filing.image %>" alt="<%= base + filing.image %>">
+          </button>
+          <% }) %>
+        </div>
+      </div>
+      <% } %>
+
+      <select class="pieces-count-select" style="cursor: pointer;">
+        <option value="">Брой парчета &plus;</option>
+
+        <% if (cake.prices.length > 0) { %>
+        <% cake.prices.forEach((cake, index) => { %>
+        <option id="<%= index%>" class="piece-count-btn" value="<%= cake.count%>"><%= cake.count%> парчета</option>
+        <% }) %>
+        <% } %>
+      </select>
+      <div>
+
+      </div>
+
+      <div class="price-section">
+        няма избрана цена
+      </div>
+
+      <button id="<%= cake._id %>" class="btn unclickable" style="width: 100%">
+        <i class="fas fa-shopping-cart"></i> Add to Order
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Additional Information Grid -->
+  <div class="info-grid">
+    <div class="info-card">
+      <h3><i class="fas fa-tags"></i> Categories</h3>
+      <div class="tags">
+        <% if (cake.categories.length > 0) { %>
+        <% cake.categories.forEach((category) => { %>
+        <span class="tag"><%= category %></span>
+        <% }) %>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3><i class="fas fa-apple-alt"></i> Tags</h3>
+      <div class="tags">
+        <% if (cake.tags.length > 0) { %>
+        <% cake.tags.forEach((tag) => { %>
+        <span class="tag"><%= tag %></span>
+        <% }) %>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3><i class="fas fa-apple-alt"></i> Ingredients</h3>
+      <div class="tags">
+        <% if (cake.ingredients.length > 0) { %>
+        <% cake.ingredients.forEach((ingredient) => { %>
+        <span class="tag"><%= ingredient %></span>
+        <% }) %>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3><i class="fas fa-allergies"></i> Allergens</h3>
+      <div class="tags">
+        <% if (cake.allergens.length > 0) { %>
+        <% cake.allergens.forEach((allergen) => { %>
+        <span class="tag"><%= allergen %></span>
+        <% }) %>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Related Cakes -->
+<section class="related-cakes">
+  <div class="section-title">
+    <h2>You May Also Like</h2>
+    <p>Explore more delicious creations from our bakery</p>
+  </div>
+
+  <div class="cakes-grid">
+    <div class="cake-card">
+      <div class="cake-card-img">
+        <img src="https://images.unsplash.com/photo-1540337706094-da10342c93d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1050&q=80"
+            alt="Red Velvet Cake" />
+      </div>
+      <div class="cake-card-info">
+        <h3 class="cake-card-title">Red Velvet Dream</h3>
+        <div class="cake-card-price">49.99 лв. / 24.99 €</div>
+        <button class="btn-outline" style="width: 100%; margin-top: 10px">
+          View Details
+        </button>
+      </div>
+    </div>
+
+    <div class="cake-card">
+      <div class="cake-card-img">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=1089&q=80"
+            alt="Chocolate Cake" />
+      </div>
+      <div class="cake-card-info">
+        <h3 class="cake-card-title">Chocolate Fudge Supreme</h3>
+        <div class="cake-card-price">59.99 лв. / 29.99 €</div>
+        <button class="btn-outline" style="width: 100%; margin-top: 10px">
+          View Details
+        </button>
+      </div>
+    </div>
+
+    <div class="cake-card">
+      <div class="cake-card-img">
+        <img src="https://images.unsplash.com/photo-1557925923-cd4648e211a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1050&q=80"
+            alt="Fruit Cake" />
+      </div>
+      <div class="cake-card-info">
+        <h3 class="cake-card-title">Summer Fruit Delight</h3>
+        <div class="cake-card-price">54.99 лв. / 27.49 €</div>
+        <button class="btn-outline" style="width: 100%; margin-top: 10px">
+          View Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="navigation">
+    <a href="<%= base %>/cakes" class="nav-btn">View All Cakes</a>
+  </div>
+</section>
+
+<script id="pageData" type="application/json">
+  <%- JSON.stringify({ cake ,filings,fruits}) %>
+</script>

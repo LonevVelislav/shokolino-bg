@@ -1,0 +1,77 @@
+:root {
+  --primary-light: #9cccbd;
+  --primary: #218c6b;
+  --border: #9cccbd;
+}
+
+.admin-panel {
+  display: flex;
+  justify-content: space-between; /* Even spacing */
+  align-items: center; /* Vertical alignment */
+  background-color: var(--primary);
+  border-radius: 1px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 10px 0 10px;
+}
+
+.admin-icon,
+.exit-link {
+  display: flex;
+  color: #e0e0e0;
+  align-items: center;
+  gap: 8px; /* Space between icon and text */
+  min-width: 0; /* Allows text truncation */
+}
+
+.admin-icon {
+  flex: 1; /* Takes available space */
+}
+
+.exit-link {
+  text-decoration: none;
+  color: #e0e0e0;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: var(--transition);
+}
+
+.exit-link:hover,
+.exit-link:active {
+  background-color: var(--primary-light);
+}
+
+/*Hero section*/
+.hero-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary-light);
+}
+
+.home-gear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: var(--primary);
+  color: var(--light);
+  border: none;
+  padding: 10px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .admin-panel {
+    gap: 12px;
+  }
+}
+
+/* For very small screens */
+@media (max-width: 400px) {
+  span {
+    font-size: 0.9em;
+  }
+}

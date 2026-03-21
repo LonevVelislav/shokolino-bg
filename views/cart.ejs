@@ -1,0 +1,79 @@
+<div class="checkout-page">
+  <div class="checkout-grid">
+    <!-- Order Summary Section -->
+    <section class="order-summary">
+      <div class="cart-items">
+        <!-- Cart items will be dynamically inserted here -->
+      </div>
+
+      <div class="order-totals">
+        <div class="totals-row">
+          <span>Брой продукти</span>
+          <span class="subtotal"></span>
+        </div>
+        <div class="totals-row grand-total">
+          <span>Обща сума:</span>
+          <span class="total EUR"></span>
+          <span class="total BGN"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkout Form Section -->
+    <section class="checkout-form">
+      <form id="guestCheckoutForm">
+        <div class="form-group">
+          <label for="fullName">Full Name*</label>
+          <input type="text" id="fullName" name="fullName" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address*</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number*</label>
+          <input type="tel" id="phone" name="phone" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="city">City*</label>
+            <input type="text" id="city" name="city" required />
+          </div>
+
+          <div class="form-group">
+            <label for="postcode">Postcode*</label>
+            <input type="text" id="postcode" name="postcode" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="specialInstructions">Special Instructions</label>
+          <textarea id="specialInstructions" name="specialInstructions" rows="3"></textarea>
+        </div>
+
+        <div class="form-group payment-methods">
+          <h3>Payment Method</h3>
+          <div class="payment-options">
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="card" checked />
+              <span>Credit/Debit Card</span>
+              <i class="fab fa-cc-visa"></i>
+              <i class="fab fa-cc-mastercard"></i>
+            </label>
+
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="cash" />
+              <span>Cash on Delivery</span>
+              <i class="fas fa-money-bill-wave"></i>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-checkout">Complete Order</button>
+      </form>
+    </section>
+  </div>
+</div>

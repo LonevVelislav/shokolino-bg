@@ -1,0 +1,197 @@
+.preview-card:hover .preview-img-container img,
+.preview-card:active .preview-img-container img {
+  transform: scale(1.1);
+}
+.preview-card:hover,
+.preview-card:active {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.preview-card {
+  flex: 1 1 auto; /* Grow, shrink, basis */
+  min-width: 200px;
+  max-width: 300px;
+  background: var(--light);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+.preview-card a {
+  height: inherit;
+  text-decoration: none;
+  color: none;
+}
+
+.preview-info {
+  padding: 25px;
+}
+
+.preview-title {
+  font-size: 1.2rem;
+  color: var(--dark);
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.preview-img-container {
+  position: relative;
+  width: inherit;
+  height: 250px;
+  background: var(--light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.preview-img-container img {
+  width: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  transition: all 0.3s;
+}
+
+.preview-price {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-size: 1.3rem;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 15px 0;
+}
+
+.preview-price span {
+  white-space: nowrap; /* Prevents text from wrapping */
+  overflow: hidden; /* Ensures long text doesn't break layout */
+}
+
+.preview-price .btn {
+  flex-shrink: 0; /* Prevents button from shrinking */
+}
+
+.preview-desc {
+  color: var(--dark);
+  line-height: 1.6;
+  margin-top: 10px;
+  font-size: 0.95rem;
+}
+
+.preview-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.tag {
+  background: var(--primary-dark);
+  color: var(--primary-light);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.empty-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #bdbdbd;
+  text-align: center;
+  padding: 30px;
+}
+
+.empty-preview i {
+  font-size: 5rem;
+  margin-bottom: 20px;
+  opacity: 0.3;
+}
+
+.empty-preview p {
+  font-size: 1.2rem;
+  max-width: 300px;
+}
+.admin-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding-bottom: 10px;
+}
+
+.edit {
+  background-color: var(--edit);
+}
+.activate {
+  background-color: var(--activate);
+}
+.delete {
+  background-color: var(--delete);
+}
+.slider-btn {
+  background-color: var(--primary-dark);
+  display: inline-block;
+  color: var(--light);
+  padding: 10px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+/* .slider-btn i {
+  pointer-events: none;
+} */
+
+.slider-btn:hover,
+.slider-btn:active {
+  background: var(--accent);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* delete btn confirm window */
+
+.cake-confirm-window {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--delete);
+  z-index: 999;
+  padding: 15px;
+  font-size: 16px;
+  color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 1px 3px 4px #2e2e2e;
+}
+
+.cake-confirm-window-input {
+  width: 100%;
+  font-size: 20px;
+}
+.open {
+  display: flex;
+}
+.unclick-confirm {
+  pointer-events: none;
+  background-color: grey;
+}
+
+@media (max-width: 768px) {
+}

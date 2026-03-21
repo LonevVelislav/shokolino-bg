@@ -1,0 +1,28 @@
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Количка</h3>
+    <button class="close-cart" id="closeCart">&times;</button>
+  </div>
+
+  <div class="cart-items" id="cartItems">
+    <!-- Cart items will be populated by JavaScript -->
+  </div>
+
+  <div class="cart-totals">
+    <div class="total-row">
+      <span>Брой продукти:</span>
+      <span class="subtotal"></span>
+    </div>
+
+    <div class="total-row grand-total">
+      <span>Обща сума:</span>
+      <span class="total EUR"></span>
+      <span class="total BGN"></span>
+    </div>
+  </div>
+
+  <!-- FIXED LINK -->
+  <a href="<%= base %>/cart" class="checkout-btn">Продължи към плащане</a>
+</div>
+
+<div class="overlay" id="overlay"></div>

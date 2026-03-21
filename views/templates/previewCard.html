@@ -1,0 +1,31 @@
+<div class="preview-card" id="previewCard">
+
+  <a href="${base}/cakes/${cake._id}">
+    <div class="preview-img-container" id="previewImageContainer">
+      <img src="${base}${cake.images.main}" alt="${cake.images.main}" />
+    </div>
+    <div class="preview-info">
+      <div class="preview-title">${cake.name}</div>
+
+      <div class="preview-price">
+        <span>${cake.prices[0].price.toFixed(2)} лв. / ${(
+                    cake.prices[0].price / 1.95583
+                    ).toFixed(2)} €</span>
+        <btn class="btn">Разгледай</btn>
+      </div>
+
+      <div class="preview-tags">
+        <span class="tag">${cake.prices[0].count} парчета</span>
+      </div>
+    </div>
+    ${
+    isAdmin
+    ? `<div class="admin-buttons">
+      <a href="${base}/cakes/edit/${cake._id}" class="btn edit">Edit</a>
+      <a href="#" class="btn delete" data-cake-id="<%= id %>">Delete</a>
+    </div>`
+    : ""
+    }
+
+  </a>
+</div>

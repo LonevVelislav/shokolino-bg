@@ -1,0 +1,102 @@
+<form id="cakeForm">
+  <div class="form-container">
+    <div class="content-wrapper">
+      <a class="back-btn" href="<%=base%>/cakes" class="back-btn">&#9664; Каталог</a>
+      <div class="data-form">
+        <label for="category">Categories</label>
+        <div class="data-form-inputs">
+          <input id="category-input" type="text" name="category" placeholder="Add Category" />
+
+        </div>
+
+        <div class="data-form-outputs category-outputs">
+          <%categories.forEach((cat)=>{%>
+          <div class="category-inline">
+            <span><%=cat.name%></span>
+            <button id=<%=cat._id%> type="button" class="btn minus" data-name="<%=cat.name%>" data-type="categories"
+                style="width: auto; padding: 10px 15px; margin: 0 0 0 10px">
+              <i class="fas fa-minus"></i>
+            </button>
+          </div>
+
+          <%})%>
+
+        </div>
+        <button type="button" class="btn data-btn" id="addCategory"
+            style="width: auto; padding: 10px 15px; margin: 0 0 0 10px">
+          <i class="fas fa-plus"></i>
+        </button>
+      </div>
+
+      <div class="data-form">
+        <label for="filing">Add new Fillings to a specific category</label>
+
+        <div class="data-form-inputs">
+
+          <input id="filing-name-input" type="text" name="filing" placeholder="Add Filling" />
+          <input id="filing-price-input" type="number" name="filing-price" placeholder="Filling Price - €." />
+
+          <div class="file-upload" id="filing-image-viewer" style="width: 10px; height: 10px;">
+            <input type="file" id="filingImage" name="image" accept="image/*" required />
+          </div>
+          <select id="filing-category-select" name="category-select">
+            <%categories.forEach((cat)=>{%>
+            <option value="<%=cat.name%>" data-id="<%=cat._id%>"><%=cat.name%></option>
+
+            <%})%>
+          </select>
+
+        </div>
+
+        <div class="data-form-outputs filings-outputs">
+
+        </div>
+
+        <button type="button" class="btn data-btn" id="addFiling"
+            style="width: auto; padding: 10px 15px; margin: 0 0 0 10px">
+          <i class="fas fa-plus"></i>
+        </button>
+      </div>
+
+      <div class="data-form">
+        <label for="flavor">Add new Fruit to a specific category</label>
+
+        <div class="data-form-inputs">
+
+          <input id="fruit-name-input" type="text" name="fruit" placeholder="Add Fruit" />
+          <input id="fruit-price-input" type="number" name="fruit-price" placeholder="Fruit Price - €." />
+
+          <select id="fruit-category-select" name="category-select">
+            <%categories.forEach((cat)=>{%>
+            <option value="<%=cat.name%>" data-id="<%=cat._id%>"><%=cat.name%></option>
+
+            <%})%>
+          </select>
+
+        </div>
+
+        <div class="data-form-outputs fruits-outputs">
+
+        </div>
+        <button type="button" class="btn data-btn" id="addFruit"
+            style="width: auto; padding: 10px 15px; margin: 0 0 0 10px">
+          <i class="fas fa-plus"></i>
+        </button>
+
+      </div>
+
+    </div>
+</form>
+
+<div class="confirm-window">
+  <button class="confirm-window-close btn">close</button>
+  <span></span>
+  <input type="text" placeholder="име на елемента" />
+  <button class="confirm-window-delete btn unclick">delete</button>
+</div>
+
+<script id="pageData" type="application/json" style="display: none;">
+  <%- JSON.stringify({
+   categories
+  }) %>
+</script>
